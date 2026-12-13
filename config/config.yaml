@@ -1,0 +1,71 @@
+paths:
+  output_dir: "outputs"
+
+diffusion:
+  lattice_size: 50
+  n_steps: 500000
+  record_every: 1000
+  n_runs: 10
+  densities: [0.1, 0.3, 0.5]
+  seed: 2024
+  d_free: 0.25
+  fit_start_fraction: 0.30
+  trajectory_n_steps: 80000
+  trajectory_record_every: 20
+  trajectory_max_walkers: 12
+
+evacuation:
+  seed: 42
+  room:
+    lx: 30
+    ly: 20
+    door_y: 0
+    door_positions: [14, 15]
+  snapshots:
+    n_agents: 150
+    bias: 0.5
+    max_steps: 600000
+    record_every: 500
+    seed: 7
+  door_width:
+    n_runs: 5
+    n_agents: 120
+    bias: 0.5
+    max_steps: 2000000
+    record_every: 1000
+    widths: [1, 2, 3, 4, 6]
+  bias_sweep:
+    n_runs: 5
+    n_agents: 120
+    max_steps: 1500000
+    record_every: 1000
+    biases: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  corridor:
+    lx: 8
+    ly: 40
+    n_agents: 60
+    bias: 0.6
+    max_steps: 1000000
+    record_every: 300
+    widths: [1, 2, 3, 4]
+  flux:
+    max_steps: 800000
+    record_every: 500
+    seed: 99
+    configs:
+      - n_agents: 80
+        bias: 0.3
+        door_positions: [14, 15]
+        label: "rho=0.13, door=2, bias=0.3"
+      - n_agents: 150
+        bias: 0.5
+        door_positions: [14, 15]
+        label: "rho=0.25, door=2, bias=0.5"
+      - n_agents: 150
+        bias: 0.5
+        door_positions: [13, 14, 15, 16]
+        label: "rho=0.25, door=4, bias=0.5"
+      - n_agents: 200
+        bias: 0.7
+        door_positions: [14, 15]
+        label: "rho=0.33, door=2, bias=0.7"
