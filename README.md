@@ -22,7 +22,7 @@ A modular, reproducible Python simulation framework modeling **multiple interact
 
 ### 2.2 Room & Corridor Evacuation Engine
 - **Domain Geometries:**
-  - `Room`: Rectangular $L_x \times L_y$ enclosure with solid boundary walls and open exit cells at $y = \text{door\_y}$ (`door_positions`).
+  - `Room`: Rectangular $L_x \times L_y$ enclosure with solid boundary walls and open exit cells at $y = \mathrm{door\_y}$ (`door_positions`).
   - `CorridorRoom`: Narrow corridor with a central horizontal bottleneck constriction at $y = \lfloor L_y / 2 \rfloor$ of width $w_b$.
 - **Biased Transition Probabilities:** For an agent at $(x_i, y_i)$, unnormalized directional weights are assigned as $w_{\text{down}} = 1 + 3\beta$ (toward the exit at $y = 0$) and $w_{\text{up}} = w_{\text{left}} = w_{\text{right}} = 1$, with blocked wall directions zeroed out before normalization.
 
